@@ -4,12 +4,13 @@ Typography and controls are live HTML. The photographs are native-resolution
 regions of the supplied artwork; no screenshot text is used as page content.
 """
 from design_common import icon, photo, hero, stats, button, strip
+from html import escape
 
 
-def page(title, description, body):
+def page(title, description, body, css='assets/festival-reference.css'):
     return {
         'title': title, 'description': description, 'custom_layout': True,
-        'extra_css': 'assets/festival-reference.css',
+        'extra_css': css,
         'body': body,
     }
 
@@ -59,20 +60,29 @@ WHY_FESTIVALS = f'''
 
 
 OPPORTUNITIES = [
-    ('Taste of the Danforth', 'TASTE OF<br>THE DANFORTH', 'danforth', 8, 710, 251, 200, 'A busy summer street festival with food tents and crowds.'),
-    ('Beaches Jazz Fest', 'BEACHES<br>JAZZ FEST', 'beaches-jazz', 275, 710, 243, 200, 'A lively music stage illuminated with purple concert lights.'),
-    ('Toronto Food Festival', 'TORONTO<br>FOOD FESTIVAL', 'toronto-food', 527, 710, 252, 200, 'Festival visitors enjoying food at an outdoor food festival.'),
-    ('Caribbean Festivals', 'CARIBBEAN<br>FESTIVALS', 'caribbean', 788, 710, 228, 200, 'A smiling Caribbean carnival performer wearing a bright feathered costume.'),
+    ('Taste of the Danforth', 'TASTE OF<br>THE DANFORTH', 'danforth', 'festival-community', 'Illustrative Toronto summer festival with vendor tents and visitors.'),
+    ('Beaches Jazz Fest', 'BEACHES<br>JAZZ FEST', 'beaches-jazz', 'festival-music', 'Illustrative outdoor concert with an illuminated stage and a cheering crowd.'),
+    ('Toronto Food Festival', 'TORONTO<br>FOOD FESTIVAL', 'toronto-food', 'festival-food', 'Illustrative outdoor food festival with visitors and food vendors.'),
+    ('Caribbean Festivals', 'CARIBBEAN<br>FESTIVALS', 'caribbean', 'festival-culture', 'Illustrative Caribbean carnival performers in colourful feathered costumes.'),
 ]
+
+
+def hd_photo(asset, alt, cls, *, eager=False, sizes='(max-width: 340px) 100vw, (max-width: 760px) 50vw, 25vw'):
+    width, height = (1672, 941) if asset == 'hero-festival' else (1536, 1024)
+    priority = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<div class="ref-photo {cls} hd-photo"><img src="assets/{asset}.webp" '
+            f'srcset="assets/{asset}-768.webp 768w, assets/{asset}-1280.webp 1280w, assets/{asset}.webp {width}w" '
+            f'sizes="{sizes}" width="{width}" height="{height}" alt="{escape(alt, quote=True)}" '
+            f'{priority} decoding="async"></div>')
 
 
 def opportunity_cards():
     return '<div class="opportunity-cards">' + ''.join(
         f'''<a class="opportunity-card" href="contact.html?interest={key}#quote" aria-label="Enquire about {name}">
-          {photo('opportunities', x, y, w, h, alt, 'opportunity-card-photo')}
+          {hd_photo(asset, alt, 'opportunity-card-photo')}
           <div class="opportunity-card-copy"><h3>{title}</h3><span class="opportunity-card-line" aria-hidden="true"></span></div>
         </a>'''
-        for name, title, key, x, y, w, h, alt in OPPORTUNITIES
+        for name, title, key, asset, alt in OPPORTUNITIES
     ) + '</div>'
 
 
@@ -88,7 +98,13 @@ INCLUDED = [
 
 OPPORTUNITIES_PAGE = f'''
 <div class="reference-page opportunities-reference">
-  {hero('opportunities', 'FESTIVAL<br><em>OPPORTUNITIES</em>', 'Put your brand in front of<br>millions at Ontario’s top<br>festivals and events.', y=54, h=411, cls='opportunities-hero', kicker='2027')}
+  <section class="ref-hero opportunities-hero hd-opportunity-hero" style="--hero-ratio:0.4013671875">
+    {hd_photo('hero-festival', 'An IMPACTAIR inflatable billboard with Your Brand Here above a Toronto festival crowd at sunset.', 'opportunities-hero-photo', eager=True, sizes='(max-width: 960px) 100vw, 77vw')}
+    <div class="ref-wrap"><div class="ref-hero-copy">
+      <div class="ref-kicker">2027</div>
+      <h1>FESTIVAL<br><em>OPPORTUNITIES</em></h1><p>Put your brand in front of<br>millions at Ontario’s top<br>festivals and events.</p>
+    </div></div>
+  </section>
   <div class="festival-content">
     {stats('opportunities-stats')}
     <section class="opportunities-featured" id="featured-festivals">
@@ -104,8 +120,8 @@ OPPORTUNITIES_PAGE = f'''
       {strip(INCLUDED, 'opportunities-included-strip')}
     </section>
   </div>
-  <section class="opportunities-final">
-    {photo('opportunities', 0, 1275, 1024, 261, '', 'opportunities-final-photo')}
+  <section class="opportunities-final hd-opportunities-final">
+    {hd_photo('festival-food', '', 'opportunities-final-photo', sizes='100vw')}
     <div class="ref-wrap">
       <h2>SECURE YOUR<br>SPOT FOR THE<br><em>2027</em> FESTIVAL<br>SEASON.</h2>
       <div class="opportunities-final-actions">
@@ -181,7 +197,7 @@ CATEGORIES_PAGE = f'''
 
 
 FESTIVAL_REFERENCE = {
-    'festivals.html': page('Why Festivals?', 'Discover the festival advantage: large audiences, high engagement and standout brand visibility across Ontario.', WHY_FESTIVALS),
-    '2027-festival-opportunities.html': page('2027 Festival Opportunities', 'Put your brand in front of millions at Ontario’s top festivals and events. Explore featured 2027 festival advertising opportunities.', OPPORTUNITIES_PAGE),
+    'festivals.html': page('2027 Festival Opportunities', 'Put your brand in front of millions at Ontario’s top festivals and events. Explore featured 2027 festival advertising opportunities.', OPPORTUNITIES_PAGE, 'assets/festival-opportunities.css'),
+    '2027-festival-opportunities.html': page('2027 Festival Opportunities', 'Put your brand in front of millions at Ontario’s top festivals and events. Explore featured 2027 festival advertising opportunities.', OPPORTUNITIES_PAGE, 'assets/festival-opportunities.css'),
     'festival-categories.html': page('Festival Categories', 'Explore music, food, Caribbean, multicultural and community festival advertising with IMPACTAIR across Ontario.', CATEGORIES_PAGE),
 }
