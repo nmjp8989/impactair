@@ -5,6 +5,7 @@ Every heading, policy paragraph, form control and dimension remains native text
 or SVG. Contact links use the address already established in the repository.
 """
 from html import escape
+from design_common import icon as ref_icon
 
 
 _PATHS = {
@@ -52,17 +53,8 @@ def _waves():
     return '''<svg class="support-waves" viewBox="0 0 1024 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 83C330 120 812 94 1024 14V68C740 120 300 115 0 89Z" fill="#ff8000"/><path d="M0 76C378 124 815 66 1024 0V24C787 101 299 117 0 84Z" fill="#00bde8"/></svg>'''
 
 
-def _photo_hero(sheet, heading, intro, height, cls=''):
-    # Native 1024×1536 source sheets: show only the original hero photograph.
-    position = 54 / (1536 - height) * 100
-    return f'''<section class="support-photo-hero {cls}" style="--support-hero-ratio:{height / 1024};--support-sheet:url('references/{sheet}.png');--support-sheet-y:{position:.8f}%;--support-sheet-size:{1536 / height * 100:.8f}%">
-      <div class="support-photo-hero-art" aria-hidden="true"></div>
-      <div class="support-wrap support-photo-hero-copy"><h1 class="support-slash">{heading}</h1><p>{intro}</p><span class="support-brush" aria-hidden="true"></span></div>
-    </section>'''
-
-
 def _plain_banner(heading, intro, cls=''):
-    return f'''<section class="support-plain-banner {cls}"><div class="support-wrap"><h1 class="support-slash">{heading}</h1><p>{intro}</p></div>{_waves()}</section>'''
+    return f'''<section class="support-plain-banner {cls}"><div class="support-wrap"><h1 class="support-slash">{heading}</h1>{f'<p>{intro}</p>' if intro else ''}</div>{_waves()}</section>'''
 
 
 def _feature_strip(items, cls=''):
@@ -127,37 +119,36 @@ CONTACT_FORM = f'''<form class="quote-form support-quote" id="quote" action="mai
 
 
 CONTACT_BODY = (
-    _photo_hero('contact', 'CONTACT <em>US</em>', 'Let’s bring your brand to<br>Ontario’s biggest festivals<br>and events.', 334, 'support-contact-hero')
+    _plain_banner('CONTACT <em>US</em>', 'Let’s bring your brand to<br>Ontario’s biggest festivals<br>and events.', 'support-contact-hero')
     + _feature_strip([('calendar','Festival<br>Advertising'), ('billboard','Inflatable<br>Billboards'), ('pin','Event<br>Branding'), ('users','Multi-Event<br>Campaigns')], 'support-contact-strip')
     + f'''<section class="support-contact-main"><div class="support-contact-grid">{CONTACT_FORM}
       <aside class="support-get-in-touch"><h2 class="support-slash">Get in Touch</h2>
+        <div class="support-contact-method">{ref_icon('phone')}<div><a href="tel:+14165765167">416-576-5167</a></div></div>
         <div class="support-contact-method">{_icon('mail')}<div><h3>Email Us</h3><a href="mailto:info@impactair.ca">info@impactair.ca</a></div></div>
-        <div class="support-contact-method">{_icon('pin')}<div><h3>Service Area</h3><p>Toronto (GTA) and<br>across Ontario</p></div></div>
-        <div class="support-contact-method">{_icon('calendar')}<div><h3>Festival Season</h3><p>June – September<br>2027</p></div></div>
-        <div class="support-contact-resources"><h2 class="support-slash">Plan Your Campaign</h2><a href="2027-festival-opportunities.html">2027 Festival Opportunities {_icon('arrow')}</a><a href="artwork-specifications.html">Artwork Specifications {_icon('arrow')}</a></div>
+        <div class="support-contact-method">{_icon('pin')}<div><p>4 Robert Speck Parkway<br>15th Floor, Unit 3<br>Mississauga, ON L4Z 1S1</p></div></div>
+        <div class="support-contact-resources"><h2 class="support-slash">Plan Your Campaign</h2><a href="festivals.html">2027 Festival Opportunities {_icon('arrow')}</a><a href="artwork-specifications.html">Artwork Specifications {_icon('arrow')}</a></div>
       </aside></div>{_waves()}</section>
       <section class="support-contact-why"><div class="support-wrap"><h2 class="support-slash">Why Contact <em>IMPACTAIR?</em></h2><div class="support-contact-reasons">
         <article>{_icon('handshake')}<div><h3>Get Expert Guidance</h3><p>on your festival advertising options.</p></div></article>
         <article>{_icon('calendar')}<div><h3>Find the Right Events</h3><p>for your brand and audience.</p></div></article>
         <article>{_icon('target')}<div><h3>Customized Campaigns</h3><p>to meet your marketing goals.</p></div></article>
       </div></div></section>
-      <section class="support-contact-cta"><div class="support-contact-cta-art" aria-hidden="true"></div><div class="support-wrap"><div><h2>Ready to Be Seen<br>at <strong>Ontario’s Top Festivals?</strong></h2>{_button('Request a 2027 Media Proposal', 'contact.html?interest=media-proposal#quote')}</div></div></section>'''
+      <section class="support-contact-cta"><div class="support-wrap"><div><h2>READY TO ACTIVATE<br><em>YOUR BRAND IN 2027?</em></h2>{_button('Request a 2027 Media Proposal', 'contact.html?interest=media-proposal#quote')}</div></div>{_waves()}</section>'''
 )
 
 
 CAREER_ROLES = [
-    ('growth', 'Sales<br>Executives', 'Build client relationships and drive new business and partnerships.', 'cyan'),
+    ('handshake', 'Sales<br>Executives', 'Build client relationships and drive new business and partnerships.', 'cyan'),
     ('bulb', 'Creative<br>Talent', 'Bring fresh ideas to brand activations and event experiences.', 'violet'),
     ('users', 'Event<br>Professionals', 'Support on-site activations and festival operations.', 'cyan'),
     ('megaphone', 'Marketing &amp;<br>Promotions', 'Help grow our brand, create awareness and engage audiences.', 'orange'),
 ]
 
 CAREERS_BODY = (
-    _photo_hero('careers', 'CAREERS<br><span>AT <em>IMPACTAIR</em></span>', 'Have Talent? Drive Sales?<br><strong>We Want You!</strong>', 392, 'support-careers-hero')
-    + '''<section class="support-careers-intro"><div class="support-wrap"><h2 class="support-slash">Bring Your <em>Talent</em> to Our Team</h2><p>ImpactAir is always looking for motivated, creative and results-driven people<br>to help us grow across Ontario’s biggest festivals and events.</p></div></section>'''
-    + _feature_strip([('calendar','Major<br>Festivals'), ('users','High-Visibility<br>Campaigns'), ('growth','Growth<br>Opportunities'), ('handshake','Work With<br>Leading Brands')], 'support-careers-strip')
-    + f'''<section class="support-careers-roles"><div class="support-careers-heading support-wrap"><h2 class="support-slash">We’re Looking for<br>People Like <strong>You!</strong></h2><p>If you have the skills, experience or passion for sales, marketing, event activation or creative execution, we’d love to hear from you.</p></div><div class="support-role-grid">{''.join(f'<article class="support-role-card support-role-{color}">{_icon(name)}<h3>{title}</h3><span class="support-role-rule" aria-hidden="true"></span><p>{copy}</p></article>' for name,title,copy,color in CAREER_ROLES)}</div></section>
-    <section class="support-careers-apply"><div class="support-wrap"><div class="support-apply-heading"><h2 class="support-slash">Tell Us About<br>Your <em>Talent</em></h2><p>Ready to make an impact at<br>Ontario’s top festivals and events?<br>Send us your résumé and let’s talk.</p></div>{_button('Apply Now', 'mailto:info@impactair.ca?subject=IMPACTAIR%20careers%20enquiry')}</div>{_waves()}</section>'''
+    _plain_banner('<span>ONTARIO’S LEADING</span><br>INFLATABLE BILLBOARD<br><em>ADVERTISING COMPANY</em>', '', 'support-careers-banner')
+    + _feature_strip([('calendar','Exciting<br>Events'), ('users','Dynamic<br>Team'), ('growth','Growth<br>Opportunities'), ('handshake','Work With<br>Top Brands')], 'support-careers-strip')
+    + f'''<section class="support-careers-roles"><div class="support-careers-heading support-wrap"><h2 class="support-slash">WE’RE<br>HIRING!</h2><p>Have the energy, creativity and people skills to represent leading brands at major festivals and events?<br><strong>We Want to Hear From You!</strong></p></div><div class="support-role-grid">{''.join(f'<article class="support-role-card support-role-{color}">{_icon(name)}<h3>{title}</h3><span class="support-role-rule" aria-hidden="true"></span><p>{copy}</p></article>' for name,title,copy,color in CAREER_ROLES)}</div></section>
+    <section class="support-careers-apply"><div class="support-wrap"><div class="support-apply-heading"><h2 class="support-slash">READY TO<br>JOIN OUR <em>TEAM?</em></h2><p>Apply today and be part of the team that brings brands to life across Ontario’s biggest events.</p></div>{_button('Apply Now', 'mailto:info@impactair.ca?subject=IMPACTAIR%20careers%20enquiry')}</div>{_waves()}</section>'''
 )
 
 
@@ -185,7 +176,7 @@ SUPPORT_REFERENCE = {
     'privacy-policy.html': _page('Privacy Policy', 'How ImpactAir collects, uses and protects your information.',
         _plain_banner('Privacy <em>Policy</em>', 'How we collect, use and protect your information.')
         + '<article class="support-legal-content support-wrap"><div class="support-legal-intro"><p><strong>Last Updated: November 22, 2026</strong></p><p>At ImpactAir, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, store and safeguard your personal information when you visit our website, contact us or use our services.</p></div>'
-        + _legal_rows(PRIVACY_ROWS) + '</article>' + _legal_footer('Privacy Policy'), 'support-legal support-privacy'),
+        + _legal_rows(PRIVACY_ROWS) + '</article>', 'support-legal support-privacy'),
     'terms-of-use.html': _page('Terms of Use', 'The rules for using the ImpactAir website and services.',
         _plain_banner('Terms of <em>Use</em>', 'The rules for using the ImpactAir website and services.')
         + '<article class="support-legal-content support-wrap"><div class="support-legal-intro"><p><strong>Last Updated: November 22, 2026</strong></p><p>Welcome to the ImpactAir website. By accessing or using this website, you agree to the following Terms of Use. If you do not agree, please do not use our website.</p></div>'

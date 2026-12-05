@@ -12,10 +12,13 @@ from home_benefits_reference import HOME_BENEFITS_REFERENCE
 from festival_reference import FESTIVAL_REFERENCE
 from support_reference import SUPPORT_REFERENCE
 from agency_reference import AGENCY_REFERENCE
+from campaign_reference import CAMPAIGN_REFERENCE
+from design_common import icon as campaign_icon
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {**MAIN_PAGES, **SUPPORT_PAGES, 'about.html': ABOUT_REFERENCE,
-         **HOME_BENEFITS_REFERENCE, **FESTIVAL_REFERENCE, **SUPPORT_REFERENCE, **AGENCY_REFERENCE}
+         **HOME_BENEFITS_REFERENCE, **FESTIVAL_REFERENCE, **SUPPORT_REFERENCE, **AGENCY_REFERENCE, **CAMPAIGN_REFERENCE}
+QUOTE_ROUTE = 'request-a-quote.html#quote'
 ORIGIN = 'https://nmjp8989.github.io/impactair/'
 ABOUT_REVISION = sha256(
     (ROOT/'scripts/about_reference.py').read_bytes()
@@ -31,7 +34,7 @@ def asset_url(path):
 
 
 def brand():
-    return '<a class="brand" href="index.html" aria-label="IMPACTAIR home"><span class="brand-word" aria-hidden="true">IMPACT<b>AIR</b></span></a>'
+    return '<a class="brand" href="index.html" aria-label="IMPACTAIR home"><img class="brand-logo" src="assets/campaign/impactair-wordmark.webp" width="220" height="40" alt=""></a>'
 
 
 def navlink(path, label, current):
@@ -41,9 +44,15 @@ def navlink(path, label, current):
 
 
 def header(current):
-    solutions = [('benefits.html','Benefits'),('artwork-specifications.html','Artwork Specifications'),('for-advertising-agencies.html','For Advertising Agencies')]
-    festivals = [('festivals.html','Why Festivals?'),('festival-categories.html','Festival Categories')]
-    extra = [('contact.html','Contact Us'),('careers.html','Careers'),('faq.html','Frequently Asked Questions'),('privacy-policy.html','Privacy Policy'),('terms-of-use.html','Terms of Use')]
+    solutions = [('advertising-solutions.html','Advertising Solutions'), ('benefits.html','Benefits'),
+                 ('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications'),
+                 ('billboard-specifications.html','Billboard Specifications'), ('for-advertising-agencies.html','For Advertising Agencies')]
+    festivals = [('festivals.html','2027 Festival Opportunities'), ('why-festivals.html','Why Festivals?'),
+                 ('festival-categories.html','Festival Categories'), ('festivals-events.html','Festivals &amp; Events')]
+    extra = [('contact.html','Contact Us'), ('careers.html','Careers'), ('research-insights.html','Research &amp; Insights'),
+             ('press-release.html','Press Release'), ('faq.html','FAQ'), ('privacy-policy.html','Privacy Policy'), ('terms-of-use.html','Terms of Use')]
+    if current == '2027-festival-opportunities.html':
+        current = 'festivals.html'
     def dropdown(label, items):
         active = ' is-current' if current in [path for path,_ in items] else ''
         return f'<details class="more{active}"><summary>{label} {icon("chevron-down")}</summary><div class="more-panel">'+''.join(navlink(*x,current) for x in items)+'</div></details>'
@@ -53,16 +62,24 @@ def header(current):
   <nav class="site-nav" id="site-nav" aria-label="Main navigation">
     {navlink('index.html','Home',current)}{navlink('about.html','About',current)}
     {dropdown('Solutions',solutions)}{dropdown('Festivals',festivals)}
-    {dropdown('More',extra)}
-    <a class="button nav-quote" href="contact.html#quote">Request a Quote</a>
+    {navlink('gallery.html','Gallery',current)}{navlink('rental-options.html','Rentals',current)}{dropdown('More',extra)}
+    <a class="button nav-quote" href="{QUOTE_ROUTE}">Request a Quote</a>
   </nav>
-  <a class="button header-quote" href="contact.html#quote">Request a Quote {icon('arrow-right')}</a>
+  <a class="button header-quote" href="{QUOTE_ROUTE}">Request a Quote {icon('arrow-right')}</a>
 </div></header>'''
 
 
 def footer(current):
-    links = [('about.html','About'),('careers.html','Careers'),('contact.html','Contact'),('faq.html','FAQ'),('privacy-policy.html','Privacy Policy'),('terms-of-use.html','Terms of Use')]
-    return f'''<footer class="site-footer reference-footer"><div class="reference-footer-inner">{brand()}<nav class="reference-footer-nav" aria-label="Footer navigation">{''.join(navlink(*x,current) for x in links)}</nav></div></footer>'''
+    links = [('careers.html','Careers'), ('research-insights.html','Research &amp; Insights'),
+             ('press-release.html','Press Release'), ('faq.html','FAQ'), ('privacy-policy.html','Privacy Policy'), ('terms-of-use.html','Terms of Use')]
+    return f'''<footer class="site-footer reference-footer">
+  <div class="reference-footer-inner">{brand()}<nav class="reference-footer-nav" aria-label="Footer navigation">{''.join(navlink(*x,current) for x in links)}</nav></div>
+  <address class="reference-footer-contact">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=4+Robert+Speck+Parkway,+Mississauga,+ON+L4Z+1S1">{campaign_icon('pin')}<span>4 Robert Speck Parkway, 15th Floor, Unit 3<br>Mississauga, ON L4Z 1S1</span></a>
+    <a href="tel:+14165765167">{campaign_icon('phone')}416-576-5167</a>
+    <a href="mailto:info@impactair.ca">{campaign_icon('mail')}info@impactair.ca</a>
+  </address>
+</footer>'''
 
 
 def hero(data):
@@ -78,6 +95,7 @@ def hero(data):
 
 def document(path, data):
     title = data['title'] + (' | IMPACTAIR' if not data['title'].endswith('IMPACTAIR') else '')
+    canonical = data.get('canonical', '' if path == 'index.html' else path)
     extra_head = ''
     if data.get('extra_css'):
         extra_head = f'\n  <link rel="stylesheet" href="{asset_url(data["extra_css"])}">'
@@ -85,12 +103,13 @@ def document(path, data):
 <html lang="en-CA"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#001c3e"><meta name="description" content="{escape(data['description'],quote=True)}">
-  <title>{escape(title)}</title><link rel="canonical" href="{ORIGIN}{'' if path == 'index.html' else path}">
+  <title>{escape(title)}</title><link rel="canonical" href="{ORIGIN}{canonical}">
   <meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(data['description'],quote=True)}">
   <meta property="og:type" content="website"><meta property="og:image" content="{ORIGIN}assets/hero-festival.webp">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/impact-display.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="{asset_url('assets/impactair.css')}"><link rel="stylesheet" href="{asset_url('assets/reference-pages.css')}"><script src="{asset_url('assets/impactair.js')}" defer></script>{extra_head}
+  <link rel="stylesheet" href="{asset_url('assets/campaign-reference.css')}">
 </head><body class="modern-site page-{path.removesuffix('.html')}">
 {header(path)}
 <main id="main">{'' if data.get('custom_layout') else hero(data)}{data['body']}</main>
@@ -99,28 +118,35 @@ def document(path, data):
 '''
     # A hidden mobile line break must still leave a word boundary.
     html = re.sub(r'(?<=\S)(<br\b[^>]*>)', r' \1', html)
-    return re.sub(r'[ \t]+\n', '\n', html)
+    return re.sub(r'[ \t]+\n', '\n', quote_links(html))
+
+
+def quote_links(html):
+    return re.sub(r'href="contact\.html(\?[^"#]*)?#quote"', r'href="request-a-quote.html\1#quote"', html)
 
 
 def main():
     for path, data in PAGES.items():
         (ROOT/path).write_text(document(path,data),encoding='utf-8')
     # Old inbound URLs keep working; the new navigation is the default experience.
-    for name in ('advertising-solutions.html','billboard-specifications.html','faq.html','festivals-events.html','gallery.html'):
+    for name in ('advertising-solutions.html','billboard-specifications.html','faq.html','festivals-events.html','gallery.html','rental-options.html'):
         p = ROOT/name
         if not p.exists():
             continue
         text = p.read_text()
         text = re.sub(r'<a class="skip-link"[^>]*>.*?</header>', header(name), text, flags=re.S)
-        text = re.sub(r'<footer class="site-footer[^\"]*">.*?</footer>', footer(name), text, flags=re.S)
+        text = re.sub(r'<footer class="site-footer[^\"]*">.*?</footer>', lambda _: footer(name), text, flags=re.S)
         if 'assets/legacy-theme.css' not in text:
             text = text.replace('<link rel="stylesheet" href="assets/site.css">', '<link rel="stylesheet" href="assets/site.css">\n  <link rel="stylesheet" href="assets/legacy-theme.css">')
         text = text.replace('href="assets/logo.webp"','href="assets/favicon.svg"')
         text = re.sub(r'href="assets/legacy-theme.css[^\"]*"', f'href="{asset_url("assets/legacy-theme.css")}"', text)
-        text = re.sub(r'\s*<link rel="stylesheet" href="assets/reference-pages.css[^\"]*">', '', text)
-        text = text.replace('</head>', f'  <link rel="stylesheet" href="{asset_url("assets/reference-pages.css")}">\n</head>')
+        shared_styles = ('reference-pages.css', 'campaign-reference.css')
+        for style in shared_styles:
+            text = re.sub(rf'\s*<link rel="stylesheet" href="assets/{re.escape(style)}[^"]*">', '', text)
+        styles = '\n'.join(f'  <link rel="stylesheet" href="{asset_url("assets/" + style)}">' for style in shared_styles)
+        text = re.sub(r'\s*</head>', f'\n{styles}\n</head>', text, count=1)
         text = re.sub(r'src="assets/site.js[^\"]*"', f'src="{asset_url("assets/site.js")}"', text)
-        p.write_text(text)
+        p.write_text(quote_links(text), encoding='utf-8')
     # Staging directory is preview-only; GitHub Pages serves the checked-in root.
     dist=ROOT/'dist'
     dist.mkdir(exist_ok=True)
@@ -131,7 +157,7 @@ def main():
         shutil.copy2(path,dist/path.name)
     shutil.copytree(ROOT/'assets',dist/'assets',dirs_exist_ok=True,ignore=shutil.ignore_patterns('source'))
     shutil.copy2(ROOT/'.nojekyll',dist/'.nojekyll')
-    print(f'Generated {len(PAGES)} pages. Preview output: {dist}')
+    print(f'Built {len(list(dist.glob("*.html")))} routes. Preview output: {dist}')
 
 
 if __name__=='__main__':

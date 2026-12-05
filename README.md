@@ -1,12 +1,15 @@
 # IMPACTAIR
 
-Static, responsive website implementing twelve supplied desktop page designs: Home, About Us, Benefits, Why Festivals, 2027 Festival Opportunities, Festival Categories, Contact Us, Careers, Privacy Policy, Terms of Use, Artwork Specifications and For Advertising Agencies. Headings, copy, controls and diagrams are HTML/SVG; CSS selects photographic regions from the original reference artwork.
+Static, responsive website for IMPACTAIR’s Ontario inflatable billboard campaigns.
+The updated layouts cover the homepage, campaign and festival pages, agencies, artwork,
+contact, campaign quotes, careers, research and legal pages. The About and Festival
+Categories layouts and the gallery, rental, specifications and FAQ resources are also available.
 
-All **17 routes** share the same logo and navigation, including the Solutions, Festivals and More dropdowns. The five retained resource routes are `advertising-solutions.html`, `billboard-specifications.html`, `faq.html`, `festivals-events.html` and `gallery.html`. Their existing content and interactions, including gallery filtering and previews, remain available.
-
-The simplified main navigation is Home, About, Solutions, Festivals, More and Request a Quote. Solutions contains Benefits, Artwork Specifications and For Advertising Agencies; Festivals contains Why Festivals and Festival Categories. Advertising Solutions, Billboard Specifications, 2027 Festival Opportunities and Gallery retain their direct URLs but are omitted from the navigation. The Rentals and Case Studies pages have been removed.
-
-Every route also has the same bottom navigation: **About, Careers, Contact, FAQ, Privacy Policy and Terms of Use**, in that order. One shared footer is rendered after each page's main content, including About; page-specific closing call-to-action sections remain intact.
+All 23 routes use one header and footer. The main menu includes Home, About, Solutions,
+Festivals, Gallery, Rentals, More and Request a Quote. The Festivals dropdown separates
+Why Festivals, 2027 Festival Opportunities, Festival Categories and Festivals & Events.
+Both existing Opportunities URLs still work. The footer links to Careers, Research &
+Insights, Press Release, FAQ, Privacy Policy and Terms of Use, with the supplied contact details.
 
 ## Build and publish
 
@@ -14,7 +17,7 @@ Every route also has the same bottom navigation: **About, Careers, Contact, FAQ,
 python scripts/build_site.py
 ```
 
-The generator requires only Python's standard library. It writes the twelve reference pages, refreshes the shared header/footer on the five retained routes, versions stylesheet/script URLs, and copies the site into an ignored `dist/` directory for preview, removing stale HTML outputs. Commit the source changes and generated root HTML together.
+The generator requires only Python's standard library. It writes the reference pages, refreshes the shared header/footer on existing resource routes, versions stylesheet/script URLs, and copies the site into an ignored `dist/` directory for preview, removing stale HTML outputs. Commit the source changes and generated root HTML together.
 
 GitHub Pages serves the repository's `main` branch from `/` (root), with `index.html` as the homepage, at https://nmjp8989.github.io/impactair/. Deployment needs no package installation, application server or additional build step.
 
@@ -28,23 +31,32 @@ GitHub Pages serves the repository's `main` branch from `/` (root), with `index.
 | `scripts/about_reference.py` | Preserved approved About composition and copy |
 | `scripts/festival_reference.py` | Why Festivals, 2027 Opportunities and Festival Categories |
 | `scripts/support_reference.py` | Contact, Careers, Privacy, Terms and Artwork Specifications |
-| `scripts/agency_reference.py`, `assets/agency-reference.css` | For Advertising Agencies reference content and layout |
+| `scripts/agency_reference.py` | Advertising Agencies & Media Buyers |
+| `scripts/campaign_reference.py` | Advertising Guidelines, Request a Campaign Quote, Research & Insights and Press Release |
+| `assets/campaign-reference.css` | Updated campaign layouts and shared masthead and footer |
 | `assets/reference-pages.css` | Shared reference styling and consistent header/footer navigation across all routes |
 | `assets/*-reference.css` | Page-specific reference layouts and responsive reflow |
 | `assets/impactair.css`, `assets/impactair.js` | Base styling, navigation and enquiry behavior for the twelve generated pages |
 | `assets/site.css`, `assets/site.js`, `assets/legacy-theme.css` | Retained resource styling and behavior |
 
-`scripts/main_pages.py` and `scripts/support_pages.py` retain the earlier base definitions; the reference modules provide the active page content in the build. Edit the appropriate reference module for these twelve pages.
+`scripts/main_pages.py` and `scripts/support_pages.py` retain the earlier base definitions; the reference modules provide the active page content in the build. Edit the appropriate reference module for the page.
 
 ## Artwork and responsive behavior
 
-The twelve 1024 × 1536 source PNGs in `assets/references/`, including `agencies.png`, are unchanged copies of the supplied designs. They are used as photographic source sheets, not flattened complete webpages. Native text, SVG icons and vector measurement diagrams stay sharp at browser zoom; photographic detail remains limited to the pixels in the supplied artwork. No higher-resolution photo source is implied by displaying a crop at a larger size. See `assets/ASSETS.md` for provenance and URL/cropping conventions.
+The updated photography is delivered as WebP crops in `assets/campaign/` at the source
+pixel dimensions. Headings, navigation, forms and artwork specification labels remain
+native HTML or SVG so they can reflow and stay sharp at browser zoom. The original
+reference sheets for existing routes remain in `assets/references/`. See
+`assets/ASSETS.md` for provenance and URL conventions.
 
 The approved About body is preserved, including its full-width hero and closing call to action, 1440 px middle-content cap, mobile reflow, local fonts and pixel-identical lossless WebP source. It uses the same shared header as the other routes. The shared bottom navigation is appended after that body at the user's request.
 
 ## Enquiries and supplied content
 
-The contact form validates the required fields and opens an email draft to `info@impactair.ca`. The visitor reviews and sends it in their email application; there is no form-submission backend. Festival links prefill the selected topic. Careers and artwork submission also use email links. The mockup's fixture phone number and unprovided social-profile links are omitted. Request Full Festival List opens a relevant enquiry rather than presenting an invented event schedule.
+Contact Us and Request a Campaign Quote each validate and prepare an email draft to
+`info@impactair.ca`. The visitor reviews and sends the draft in their email app.
+Campaign links preselect the relevant topic. Careers and artwork submission use email
+links. Request Full Festival List prepares an enquiry for the full schedule.
 
 The **50 Festivals**, **7 Million People** and **June–September 2027** campaign figures, featured event names and policy copy come from the supplied designs. They were not independently verified as part of implementation. No analytics, advertising cookies or external font service are included.
 

@@ -3,8 +3,7 @@
 Typography and controls are live HTML. The photographs are native-resolution
 regions of the supplied artwork; no screenshot text is used as page content.
 """
-from design_common import icon, photo, hero, stats, button, strip
-from html import escape
+from design_common import icon, photo, hero, stats, button, strip, campaign_hero, campaign_image
 
 
 def page(title, description, body, css='assets/festival-reference.css'):
@@ -19,70 +18,42 @@ def heading(text, cls=''):
     return f'<h2 class="ref-title festival-section-title {cls}">{text}</h2>'
 
 
-FESTIVAL_ADVANTAGES = [
-    ('users', 'Large<br>Audiences'),
-    ('target', 'Higher<br>Engagement'),
-    ('users', 'Millennial<br>Reach'),
-    ('music', 'Music &amp;<br>Food Culture'),
-    ('megaphone', 'Big<br>Brand Visibility'),
-]
-
-
 WHY_FESTIVALS = f'''
-<div class="reference-page festival-reference">
-  {hero('festivals', 'WHY<br><em>FESTIVALS?</em>', 'Massive audiences. High energy.<br>Big opportunities for your brand.', y=54, h=341, cls='festival-hero', kicker='FESTIVALS')}
-  <div class="festival-content">
-    <section class="festival-proof" aria-label="Why advertise at festivals">
-      <div class="ref-wrap"><ul class="festival-proof-list">
-        <li>{icon('check')}<span>Growing festivals.</span></li>
-        <li>{icon('check')}<span>A younger, hard-to-reach<br class="festival-desktop-break"> millennial audience.</span></li>
-        <li>{icon('check')}<span>A powerful way to put<br class="festival-desktop-break"> your brand in front of<br class="festival-desktop-break"> millions.</span></li>
-      </ul></div>
-      {photo('festivals', 433, 406, 591, 335, 'An illuminated IMPACTAIR Music Festival billboard beside a colourful concert stage and audience.', 'festival-proof-photo')}
-    </section>
-    <section class="festival-advantage">
-      {heading('THE FESTIVAL <em>ADVANTAGE</em>')}
-      {strip(FESTIVAL_ADVANTAGES, 'festival-advantage-strip')}
-    </section>
-    {stats('festival-season-stats')}
-  </div>
-  <section class="festival-sunset">
-    {photo('festivals', 0, 1105, 1024, 290, '', 'festival-sunset-photo')}
-    <div class="ref-wrap"><h2>BE PART OF<br>ONTARIO’S BIGGEST<br><span>FESTIVAL SEASON.</span></h2></div>
-  </section>
-  <section class="festival-bottom-cta">
-    <div class="ref-wrap"><h2>THE FESTIVAL AUDIENCE IS READY.<br><em>MAKE SURE YOUR BRAND IS THERE.</em></h2>
-      {button('Request a Quote', 'contact.html?interest=festivals#quote')}
+<div class="reference-page festival-reference why-reference">
+  {campaign_hero('why-hero',495,424,'A navy inflatable billboard next to the CN Tower and a crowd at a Toronto festival.','WHY<br><em>FESTIVALS?</em>', 'Connect with large, engaged audiences through one of the largest forms of on-site advertising at festivals.', cls='why-hero', kicker='FESTIVALS', crowd=('why-crowd',1024,63))}
+  <section class="campaign-split campaign-wrap why-platform">
+    {heading('A POWERFUL<br>FESTIVAL<br><em>PLATFORM</em>')}
+    <div class="campaign-rows">
+      <article>{icon('users')}<div><h3>Reach the Right Audience</h3><p>Highly engaged, diverse and hard-to-reach consumers.</p></div></article>
+      <article>{icon('calendar')}<div><h3>Extended Brand Exposure</h3><p>Hours of visibility in a high-energy, entertainment setting.</p></div></article>
+      <article>{icon('handshake')}<div><h3>Cultural Relevance</h3><p>Align your brand with music, food and community experiences that resonate.</p></div></article>
     </div>
   </section>
+  <section class="campaign-split campaign-wrap why-format">
+    <div><h2>LARGE-FORMAT IMPACT</h2><strong>40 ft × 22 ft</strong><p>High-visibility inflatable billboards that command attention throughout the festival.</p></div>
+    {campaign_image('why-music',591,336,'Music Festival billboard illuminated in magenta next to a concert stage.')}
+  </section>
+  {stats('why-stats', festivals='50+', audience='7 MILLION+', audience_label='PROJECTED ATTENDEES')}
+  <section class="campaign-closing campaign-closing-light">{button('Request a Quote', 'request-a-quote.html?interest=festivals#quote')}</section>
 </div>
 '''
 
 
 OPPORTUNITIES = [
-    ('Taste of the Danforth', 'TASTE OF<br>THE DANFORTH', 'danforth', 'festival-community', 'Illustrative Toronto summer festival with vendor tents and visitors.'),
-    ('Beaches Jazz Fest', 'BEACHES<br>JAZZ FEST', 'beaches-jazz', 'festival-music', 'Illustrative outdoor concert with an illuminated stage and a cheering crowd.'),
-    ('Toronto Food Festival', 'TORONTO<br>FOOD FESTIVAL', 'toronto-food', 'festival-food', 'Illustrative outdoor food festival with visitors and food vendors.'),
-    ('Caribbean Festivals', 'CARIBBEAN<br>FESTIVALS', 'caribbean', 'festival-culture', 'Illustrative Caribbean carnival performers in colourful feathered costumes.'),
+    ('Taste of the Danforth', 'TASTE OF<br>THE DANFORTH', 'danforth', 'opportunities-danforth', 243, 'Crowds and vendor tents on a Toronto festival street.'),
+    ('Beaches Jazz Fest', 'BEACHES<br>JAZZ FEST', 'beaches-jazz', 'opportunities-jazz', 241, 'A cheering crowd at an outdoor concert with a lit stage.'),
+    ('Toronto Food Festival', 'TORONTO<br>FOOD FESTIVAL', 'toronto-food', 'opportunities-food', 243, 'Visitors at an outdoor food festival.'),
+    ('Caribbean Festivals', 'CARIBBEAN<br>FESTIVALS', 'caribbean', 'opportunities-carnival', 245, 'A carnival performer in a colourful feathered costume.'),
 ]
-
-
-def hd_photo(asset, alt, cls, *, eager=False, sizes='(max-width: 340px) 100vw, (max-width: 760px) 50vw, 25vw'):
-    width, height = (1672, 941) if asset == 'hero-festival' else (1536, 1024)
-    priority = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<div class="ref-photo {cls} hd-photo"><img src="assets/{asset}.webp" '
-            f'srcset="assets/{asset}-768.webp 768w, assets/{asset}-1280.webp 1280w, assets/{asset}.webp {width}w" '
-            f'sizes="{sizes}" width="{width}" height="{height}" alt="{escape(alt, quote=True)}" '
-            f'{priority} decoding="async"></div>')
 
 
 def opportunity_cards():
     return '<div class="opportunity-cards">' + ''.join(
-        f'''<a class="opportunity-card" href="contact.html?interest={key}#quote" aria-label="Enquire about {name}">
-          {hd_photo(asset, alt, 'opportunity-card-photo')}
+        f'''<a class="opportunity-card" href="request-a-quote.html?interest={key}#quote" aria-label="Enquire about {name}">
+          {campaign_image(asset,width,181 if key == 'caribbean' else 182,alt,'opportunity-card-art')}
           <div class="opportunity-card-copy"><h3>{title}</h3><span class="opportunity-card-line" aria-hidden="true"></span></div>
         </a>'''
-        for name, title, key, asset, alt in OPPORTUNITIES
+        for name, title, key, asset, width, alt in OPPORTUNITIES
     ) + '</div>'
 
 
@@ -98,13 +69,7 @@ INCLUDED = [
 
 OPPORTUNITIES_PAGE = f'''
 <div class="reference-page opportunities-reference">
-  <section class="ref-hero opportunities-hero hd-opportunity-hero" style="--hero-ratio:0.4013671875">
-    {hd_photo('hero-festival', 'An IMPACTAIR inflatable billboard with Your Brand Here above a Toronto festival crowd at sunset.', 'opportunities-hero-photo', eager=True, sizes='(max-width: 960px) 100vw, 77vw')}
-    <div class="ref-wrap"><div class="ref-hero-copy">
-      <div class="ref-kicker">2027</div>
-      <h1>FESTIVAL<br><em>OPPORTUNITIES</em></h1><p>Put your brand in front of<br>millions at Ontario’s top<br>festivals and events.</p>
-    </div></div>
-  </section>
+  {campaign_hero('opportunities-hero',495,402,'An inflatable billboard over a crowd at a Toronto festival.','FESTIVAL<br><em>OPPORTUNITIES</em>','Put your brand in front of millions at Ontario’s top festivals and events.', cls='opportunities-hero', kicker='2027', crowd=('opportunities-crowd',1025,70))}
   <div class="festival-content">
     {stats('opportunities-stats')}
     <section class="opportunities-featured" id="featured-festivals">
@@ -120,8 +85,9 @@ OPPORTUNITIES_PAGE = f'''
       {strip(INCLUDED, 'opportunities-included-strip')}
     </section>
   </div>
-  <section class="opportunities-final hd-opportunities-final">
-    {hd_photo('festival-food', '', 'opportunities-final-photo', sizes='100vw')}
+  <section class="opportunities-final campaign-opportunities-final">
+    {campaign_image('opportunities-skyline',167,188,'','opportunities-skyline')}
+    {campaign_image('opportunities-sunset',1025,70,'','opportunities-sunset')}
     <div class="ref-wrap">
       <h2>SECURE YOUR<br>SPOT FOR THE<br><em>2027</em> FESTIVAL<br>SEASON.</h2>
       <div class="opportunities-final-actions">
@@ -197,7 +163,10 @@ CATEGORIES_PAGE = f'''
 
 
 FESTIVAL_REFERENCE = {
-    'festivals.html': page('2027 Festival Opportunities', 'Put your brand in front of millions at Ontario’s top festivals and events. Explore featured 2027 festival advertising opportunities.', OPPORTUNITIES_PAGE, 'assets/festival-opportunities.css'),
-    '2027-festival-opportunities.html': page('2027 Festival Opportunities', 'Put your brand in front of millions at Ontario’s top festivals and events. Explore featured 2027 festival advertising opportunities.', OPPORTUNITIES_PAGE, 'assets/festival-opportunities.css'),
+    'festivals.html': page('2027 Festival Opportunities', 'Put your brand in front of millions at Ontario’s top festivals and events. Explore featured 2027 festival advertising opportunities.', OPPORTUNITIES_PAGE, 'assets/festival-reference.css'),
+    '2027-festival-opportunities.html': page('2027 Festival Opportunities', 'Put your brand in front of millions at Ontario’s top festivals and events. Explore featured 2027 festival advertising opportunities.', OPPORTUNITIES_PAGE, 'assets/festival-reference.css'),
+    'why-festivals.html': page('Why Festivals?', 'See how high-visibility festival advertising connects your brand with engaged audiences across Ontario.', WHY_FESTIVALS),
     'festival-categories.html': page('Festival Categories', 'Explore music, food, Caribbean, multicultural and community festival advertising with IMPACTAIR across Ontario.', CATEGORIES_PAGE),
 }
+
+FESTIVAL_REFERENCE['2027-festival-opportunities.html']['canonical'] = 'festivals.html'
