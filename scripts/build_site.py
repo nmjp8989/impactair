@@ -50,7 +50,7 @@ def header(current):
     festivals = [('festivals.html','2027 Festival Opportunities'), ('why-festivals.html','Why Festivals?'),
                  ('festival-categories.html','Festival Categories')]
     extra = [('contact.html','Contact Us'), ('careers.html','Careers'), ('research-insights.html','Research &amp; Insights'),
-             ('press-release.html','Press Release'), ('faq.html','FAQ'), ('privacy-policy.html','Privacy Policy'), ('terms-of-use.html','Terms of Use')]
+             ('press-release.html','Press Release')]
     if current == '2027-festival-opportunities.html':
         current = 'festivals.html'
     def dropdown(label, items):
@@ -62,7 +62,7 @@ def header(current):
   <nav class="site-nav" id="site-nav" aria-label="Main navigation">
     {navlink('index.html','Home',current)}{navlink('about.html','About',current)}
     {dropdown('Solutions',solutions)}{dropdown('Festivals',festivals)}
-    {navlink('gallery.html','Gallery',current)}{navlink('rental-options.html','Rentals',current)}{dropdown('More',extra)}
+    {navlink('gallery.html','Gallery',current)}{dropdown('More',extra)}
     <a class="button nav-quote" href="{QUOTE_ROUTE}">Request a Quote</a>
   </nav>
   <a class="button header-quote" href="{QUOTE_ROUTE}">Request a Quote {icon('arrow-right')}</a>
@@ -129,7 +129,7 @@ def main():
     for path, data in PAGES.items():
         (ROOT/path).write_text(document(path,data),encoding='utf-8')
     # Old inbound URLs keep working; the new navigation is the default experience.
-    for name in ('faq.html','gallery.html','rental-options.html'):
+    for name in ('faq.html','gallery.html'):
         p = ROOT/name
         if not p.exists():
             continue
