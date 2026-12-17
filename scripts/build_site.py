@@ -44,13 +44,9 @@ def navlink(path, label, current):
 
 
 def header(current):
-    solutions = [
-                 ('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications'),
-                 ('for-advertising-agencies.html','For Advertising Agencies')]
-    festivals = [('festivals.html','2027 Festival Opportunities'), ('why-festivals.html','Why Festivals?'),
-                 ('festival-categories.html','Festival Categories'), ('research-insights.html','Research &amp; Insights')]
-    extra = [('contact.html','Contact Us'), ('careers.html','Careers'),
-             ('press-release.html','Press Release')]
+    about = [('about.html','About ImpactAir'), ('press-release.html','Press Release'), ('careers.html','Careers')]
+    festivals = [('festivals.html','2027 Festival Opportunities'), ('festival-categories.html','Festival Categories'), ('why-festivals.html','Why Festivals?')]
+    resources = [('research-insights.html','Research &amp; Insights'), ('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications')]
     if current == '2027-festival-opportunities.html':
         current = 'festivals.html'
     def dropdown(label, items):
@@ -60,9 +56,14 @@ def header(current):
 <header class="site-header"><div class="wrap header-inner">{brand()}
   <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav" hidden>{icon('menu')}{icon('close')}</button>
   <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-    {navlink('index.html','Home',current)}{navlink('about.html','About',current)}{navlink('benefits.html','Benefits',current)}
-    {dropdown('Artwork',solutions)}{dropdown('Festivals',festivals)}
-    {navlink('gallery.html','Gallery',current)}{dropdown('More',extra)}
+    {navlink('index.html','Home',current)}
+    {navlink('benefits.html','Benefits',current)}
+    {dropdown('About',about)}
+    {dropdown('Festivals',festivals)}
+    {navlink('gallery.html','Gallery',current)}
+    {navlink('for-advertising-agencies.html','For Agencies',current)}
+    {dropdown('Resources',resources)}
+    {navlink('contact.html','Contact Us',current)}
     <a class="button nav-quote" href="{QUOTE_ROUTE}">Request a Quote</a>
   </nav>
   <a class="button header-quote" href="{QUOTE_ROUTE}">Request a Quote {icon('arrow-right')}</a>

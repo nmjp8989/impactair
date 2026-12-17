@@ -336,3 +336,13 @@
   .campaign-hero .campaign-hero-crowd,.opportunities-skyline{display:none}
   .opportunities-hero.campaign-hero .ref-hero-copy{width:100%}
 }
+
+@media (min-width:961px){
+  .site-header .site-nav{margin-inline:auto;gap:clamp(9px,1.15vw,22px);white-space:nowrap}
+  .site-header .site-nav .more-panel{width:max-content;max-height:calc(100dvh - 92px);overflow:auto}
+  .site-header .site-nav .more:nth-of-type(-n+2) .more-panel{left:-12px;right:auto}
+  .site-header .header-inner{gap:1.2vw}
+  .site-header .brand-logo{width:min(17vw,250px)}
+  .site-header .site-nav>a:not(.button),.site-header .site-nav .more summary{font-size:clamp(13px,1.24vw,20px)}
+  .site-header .header-quote{font-size:clamp(13px,1.17vw,18px);padding-inline:1vw}
+}
