@@ -44,7 +44,7 @@ def navlink(path, label, current):
 
 
 def header(current):
-    about = [('about.html','About ImpactAir'), ('press-release.html','Press Release'), ('careers.html','Careers')]
+    about = [('about.html','About ImpactAir'), ('careers.html','Careers')]
     festivals = [('festivals.html','2027 Festival Opportunities'), ('festival-categories.html','Festival Categories'), ('why-festivals.html','Why Festivals?')]
     resources = [('research-insights.html','Research &amp; Insights'), ('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications')]
     if current == '2027-festival-opportunities.html':
@@ -60,7 +60,6 @@ def header(current):
     {navlink('benefits.html','Benefits',current)}
     {dropdown('About',about)}
     {dropdown('Festivals',festivals)}
-    {navlink('gallery.html','Gallery',current)}
     {navlink('for-advertising-agencies.html','For Agencies',current)}
     {dropdown('Resources',resources)}
     {navlink('contact.html','Contact Us',current)}
@@ -130,7 +129,7 @@ def main():
     for path, data in PAGES.items():
         (ROOT/path).write_text(document(path,data),encoding='utf-8')
     # Old inbound URLs keep working; the new navigation is the default experience.
-    for name in ('faq.html','gallery.html'):
+    for name in ('faq.html',):
         p = ROOT/name
         if not p.exists():
             continue
