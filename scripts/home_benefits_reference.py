@@ -7,7 +7,7 @@ HOME_BODY = '<div class="reference-page home-reference">' + campaign_hero(
     'MASSIVE<br>BRAND<br><em>EXPOSURE.</em>',
     'Large-format inflatable billboards that put your brand in front of millions at Ontario’s biggest festivals and events.',
     cls='home-ref-hero', kicker='TURN LIVE EVENTS INTO',
-    actions=button('Request a Quote','contact.html#quote')+button('Explore Solutions',True),
+    actions=button('Request a Quote','contact.html#quote')+button('Explore Solutions','#solutions',True),
 ) + stats('home-ref-stats', festival_label='TARGET<br>FESTIVALS', audience='7 MILLION+', audience_label='PROJECTED ATTENDEES') + '''<section class="home-ref-features ref-wrap" aria-label="Why ImpactAir">''' + ''.join(
     f'<article>{icon(i)}<div><h2>{h}</h2><p>{p}</p></div></article>' for i,h,p in [
       ('eye','High Visibility','Giant, attention-grabbing presence.'),
@@ -22,8 +22,8 @@ HOME_BODY = '<div class="reference-page home-reference">' + campaign_hero(
       f'<a class="home-ref-solution" href="{url}">{campaign_image(asset,w,160,alt)}<span>{title}{icon("arrow-right")}</span></a>'
       for asset,w,title,url,alt in [
         ('home-festival',319,'Festivals &amp; Concerts','why-festivals.html','An illuminated Music Festival billboard next to a concert stage'),
-        ('home-activation',310,'Brand Activations','request-a-quote.html','A branded inflatable billboard at a busy outdoor activation'),
-        ('home-corporate',314,'Corporate Events','request-a-quote.html','A blue conference billboard at a corporate event'),
+        ('home-activation',310,'Brand Activations','contact.html#quote','A branded inflatable billboard at a busy outdoor activation'),
+        ('home-corporate',314,'Corporate Events','contact.html#quote','A blue conference billboard at a corporate event'),
       ]) + '''</div></div></section>
   <section class="home-ref-process"><div class="ref-wrap"><h2>How It Works</h2><ol>''' + ''.join(
     f'<li><span class="home-ref-step-icon">{icon(i)}</span><div><h3><span>{n}</span> {title}</h3><p>{copy}</p></div>{icon("arrow-right") if n<3 else ""}</li>'
