@@ -44,7 +44,6 @@ def navlink(path, label, current):
 
 
 def header(current):
-    about = [('about.html','About ImpactAir'), ('careers.html','Careers')]
     festivals = [('why-festivals.html','Why Festivals?'), ('festivals.html','2027 Festival Opportunities'), ('festival-categories.html','Festival Categories')]
     artwork = [('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications')]
     if current == '2027-festival-opportunities.html':
@@ -58,7 +57,7 @@ def header(current):
   <nav class="site-nav" id="site-nav" aria-label="Main navigation">
     {navlink('index.html','Home',current)}
     {navlink('benefits.html','Benefits',current)}
-    {dropdown('About',about)}
+    {navlink('about.html','About',current)}
     {dropdown('Festivals',festivals)}
     {navlink('for-advertising-agencies.html','For Agencies',current)}
     {navlink('research-insights.html','Research &amp; Insights',current)}
