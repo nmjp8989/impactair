@@ -346,3 +346,12 @@
   .site-header .site-nav>a:not(.button),.site-header .site-nav .more summary{font-size:clamp(13px,1.24vw,20px)}
   .site-header .header-quote{font-size:clamp(13px,1.17vw,18px);padding-inline:1vw}
 }
+
+@media (min-width:961px) and (max-width:1150px){
+  .site-header .header-inner{width:97%;gap:8px}
+  .site-header .brand-logo{width:14vw}
+  .site-header .site-nav{gap:.85vw}
+  .site-header .site-nav>a:not(.button),.site-header .site-nav .more summary{font-size:1.28vw}
+  .site-header .site-nav .more summary{gap:3px}
+  .site-header .header-quote{padding-inline:9px;gap:4px}
+}

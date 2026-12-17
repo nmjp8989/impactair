@@ -46,7 +46,7 @@ def navlink(path, label, current):
 def header(current):
     about = [('about.html','About ImpactAir'), ('careers.html','Careers')]
     festivals = [('festivals.html','2027 Festival Opportunities'), ('festival-categories.html','Festival Categories'), ('why-festivals.html','Why Festivals?')]
-    resources = [('research-insights.html','Research &amp; Insights'), ('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications')]
+    artwork = [('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications')]
     if current == '2027-festival-opportunities.html':
         current = 'festivals.html'
     def dropdown(label, items):
@@ -61,7 +61,8 @@ def header(current):
     {dropdown('About',about)}
     {dropdown('Festivals',festivals)}
     {navlink('for-advertising-agencies.html','For Agencies',current)}
-    {dropdown('Resources',resources)}
+    {navlink('research-insights.html','Research &amp; Insights',current)}
+    {dropdown('Artwork',artwork)}
     {navlink('contact.html','Contact Us',current)}
     <a class="button nav-quote" href="{QUOTE_ROUTE}">Request a Quote</a>
   </nav>
