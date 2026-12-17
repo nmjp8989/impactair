@@ -44,7 +44,7 @@ def navlink(path, label, current):
 
 
 def header(current):
-    solutions = [('advertising-solutions.html','Advertising Solutions'), ('benefits.html','Benefits'),
+    solutions = [('benefits.html','Benefits'),
                  ('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications'),
                  ('billboard-specifications.html','Billboard Specifications'), ('for-advertising-agencies.html','For Advertising Agencies')]
     festivals = [('festivals.html','2027 Festival Opportunities'), ('why-festivals.html','Why Festivals?'),
@@ -129,7 +129,7 @@ def main():
     for path, data in PAGES.items():
         (ROOT/path).write_text(document(path,data),encoding='utf-8')
     # Old inbound URLs keep working; the new navigation is the default experience.
-    for name in ('advertising-solutions.html','billboard-specifications.html','faq.html','festivals-events.html','gallery.html','rental-options.html'):
+    for name in ('billboard-specifications.html','faq.html','festivals-events.html','gallery.html','rental-options.html'):
         p = ROOT/name
         if not p.exists():
             continue
