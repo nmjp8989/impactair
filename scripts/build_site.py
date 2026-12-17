@@ -44,7 +44,7 @@ def navlink(path, label, current):
 
 
 def header(current):
-    solutions = [('benefits.html','Benefits'),
+    solutions = [
                  ('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications'),
                  ('for-advertising-agencies.html','For Advertising Agencies')]
     festivals = [('festivals.html','2027 Festival Opportunities'), ('why-festivals.html','Why Festivals?'),
@@ -60,7 +60,7 @@ def header(current):
 <header class="site-header"><div class="wrap header-inner">{brand()}
   <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav" hidden>{icon('menu')}{icon('close')}</button>
   <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-    {navlink('index.html','Home',current)}{navlink('about.html','About',current)}
+    {navlink('index.html','Home',current)}{navlink('benefits.html','Benefits',current)}{navlink('about.html','About',current)}
     {dropdown('Solutions',solutions)}{dropdown('Festivals',festivals)}
     {navlink('gallery.html','Gallery',current)}{dropdown('More',extra)}
     <a class="button nav-quote" href="{QUOTE_ROUTE}">Request a Quote</a>
