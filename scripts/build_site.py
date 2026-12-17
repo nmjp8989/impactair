@@ -48,7 +48,7 @@ def header(current):
                  ('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications'),
                  ('for-advertising-agencies.html','For Advertising Agencies')]
     festivals = [('festivals.html','2027 Festival Opportunities'), ('why-festivals.html','Why Festivals?'),
-                 ('festival-categories.html','Festival Categories'), ('festivals-events.html','Festivals &amp; Events')]
+                 ('festival-categories.html','Festival Categories')]
     extra = [('contact.html','Contact Us'), ('careers.html','Careers'), ('research-insights.html','Research &amp; Insights'),
              ('press-release.html','Press Release'), ('faq.html','FAQ'), ('privacy-policy.html','Privacy Policy'), ('terms-of-use.html','Terms of Use')]
     if current == '2027-festival-opportunities.html':
@@ -129,7 +129,7 @@ def main():
     for path, data in PAGES.items():
         (ROOT/path).write_text(document(path,data),encoding='utf-8')
     # Old inbound URLs keep working; the new navigation is the default experience.
-    for name in ('faq.html','festivals-events.html','gallery.html','rental-options.html'):
+    for name in ('faq.html','gallery.html','rental-options.html'):
         p = ROOT/name
         if not p.exists():
             continue
