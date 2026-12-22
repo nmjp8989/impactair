@@ -31,21 +31,21 @@
   <h2>Get a Quote</h2>
   <div class="campaign-quote-fields">
     <label><span>Full Name <b aria-hidden=true>*</b></span><input name="name" type="text" maxlength="160" autocomplete=name required></label>
-    <label><span>Company / Organization <b aria-hidden=true>*</b></span><input name="company" type="text" maxlength="160" autocomplete=organization required></label>
+    <label><span>Company / Organization</span><input name="company" type="text" maxlength="160" autocomplete=organization></label>
     <label><span>Email Address <b aria-hidden=true>*</b></span><input name="email" type="email" maxlength="254" autocomplete=email required></label>
-    <label><span>Phone Number <b aria-hidden=true>*</b></span><input name="phone" type="tel" maxlength="40" autocomplete=tel required></label>
-    <label class="campaign-field-wide"><span>Campaign Type <b aria-hidden="true">*</b></span>
-      <select name="interest" required><option value="">Select a campaign type</option><option value="festival-advertising">Festival Advertising</option><option value="billboards">Inflatable Billboard Rental</option><option value="event-branding">Event Branding</option><option value="multi-event">Multi-Event Campaign</option><option value="agency">Agency / Media Buyer</option><option value="media-proposal">2027 Media Proposal</option><option value="other">Other Enquiry</option></select>
+    <label><span>Phone Number</span><input name="phone" type="tel" maxlength="40" autocomplete=tel></label>
+    <label class="campaign-field-wide"><span>Campaign Type</span>
+      <select name="interest"><option value="">Select a campaign type</option><option value="festival-advertising">Festival Advertising</option><option value="billboards">Inflatable Billboard Rental</option><option value="event-branding">Event Branding</option><option value="multi-event">Multi-Event Campaign</option><option value="agency">Agency / Media Buyer</option><option value="media-proposal">2027 Media Proposal</option><option value="other">Other Enquiry</option></select>
     </label>
     <label class=campaign-field-wide><span>Event / Festival Name (if applicable)</span><input name="event-name" type="text" maxlength="160"></label>
-    <label><span>Event Location (City) <b aria-hidden=true>*</b></span><input name="city" type="text" maxlength="160" autocomplete=address-level2 required></label>
-    <label><span>Event Dates <b aria-hidden=true>*</b></span><input name="event-date" type="text" maxlength="160" required></label>
+    <label><span>Event Location (City)</span><input name="city" type="text" maxlength="160" autocomplete=address-level2></label>
+    <label><span>Event Dates</span><input name="event-date" type="text" maxlength="160"></label>
     <label class="campaign-field-wide"><span>Tell Us About Your Campaign <b aria-hidden="true">*</b></span>
       <textarea name="project" rows="4" maxlength="4000" placeholder="e.g. goals, target audience, timeline, branding, etc." required></textarea>
     </label>
   </div>
-  <button class="ref-button campaign-quote-submit" type="submit">Request a Quote <svg class="ref-icon" aria-hidden="true" width="48" height="48"><use href="assets/reference-icons.svg#arrow-right"></use></svg></button>
-  <p class="campaign-quote-note"><svg class="ref-icon" aria-hidden="true" width="48" height="48"><use href="assets/reference-icons.svg#lock"></use></svg><span>Review and send the request in your email app. We use this information to respond to your request. <a href="privacy-policy.html">Privacy Policy</a></span></p>
+  <button class="ref-button campaign-quote-submit" type="submit">Prepare Email <svg class="ref-icon" aria-hidden="true" width="48" height="48"><use href="assets/reference-icons.svg#arrow-right"></use></svg></button>
+  <p class="campaign-quote-note"><svg class="ref-icon" aria-hidden="true" width="48" height="48"><use href="assets/reference-icons.svg#lock"></use></svg><span>Review and send your request in your email app. IMPACTAIR receives it only after you send it. <a href="privacy-policy.html">Privacy Policy</a></span></p>
   <p class="form-status" id="quote-status" role="status"></p>
 </form>
     </div>

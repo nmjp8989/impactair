@@ -80,21 +80,21 @@ QUOTE_FORM = f'''<form class="quote-form campaign-quote-form" id="quote" action=
   <h2>Get a Quote</h2>
   <div class="campaign-quote-fields">
     {field('name', 'Full Name', autocomplete='name')}
-    {field('company', 'Company / Organization', autocomplete='organization')}
+    {field('company', 'Company / Organization', autocomplete='organization', required=False)}
     {field('email', 'Email Address', type_='email', autocomplete='email', limit=254)}
-    {field('phone', 'Phone Number', type_='tel', autocomplete='tel', limit=40)}
-    <label class="campaign-field-wide"><span>Campaign Type <b aria-hidden="true">*</b></span>
-      <select name="interest" required><option value="">Select a campaign type</option>{''.join(f'<option value="{value}">{label}</option>' for value,label in QUOTE_OPTIONS)}</select>
+    {field('phone', 'Phone Number', type_='tel', autocomplete='tel', limit=40, required=False)}
+    <label class="campaign-field-wide"><span>Campaign Type</span>
+      <select name="interest"><option value="">Select a campaign type</option>{''.join(f'<option value="{value}">{label}</option>' for value,label in QUOTE_OPTIONS)}</select>
     </label>
     {field('event-name', 'Event / Festival Name (if applicable)', required=False, wide=True)}
-    {field('city', 'Event Location (City)', autocomplete='address-level2')}
-    {field('event-date', 'Event Dates')}
+    {field('city', 'Event Location (City)', autocomplete='address-level2', required=False)}
+    {field('event-date', 'Event Dates', required=False)}
     <label class="campaign-field-wide"><span>Tell Us About Your Campaign <b aria-hidden="true">*</b></span>
       <textarea name="project" rows="4" maxlength="4000" placeholder="e.g. goals, target audience, timeline, branding, etc." required></textarea>
     </label>
   </div>
-  <button class="ref-button campaign-quote-submit" type="submit">Request a Quote {icon("arrow-right")}</button>
-  <p class="campaign-quote-note">{icon("lock")}<span>Review and send the request in your email app. We use this information to respond to your request. <a href="privacy-policy.html">Privacy Policy</a></span></p>
+  <button class="ref-button campaign-quote-submit" type="submit">Prepare Email {icon("arrow-right")}</button>
+  <p class="campaign-quote-note">{icon("lock")}<span>Review and send your request in your email app. IMPACTAIR receives it only after you send it. <a href="privacy-policy.html">Privacy Policy</a></span></p>
   <p class="form-status" id="quote-status" role="status"></p>
 </form>'''
 

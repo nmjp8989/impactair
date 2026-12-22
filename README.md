@@ -6,8 +6,7 @@ contact, campaign quotes, careers, research and legal pages. The About and Festi
 Categories layouts and the gallery, rental, specifications and FAQ resources are also available.
 
 The shared navigation links to the public Audience Intelligence™ overview at
-`audience-intelligence/`. Keep its assets and licences together. The demo uses
-fictional records and prepares an email draft locally. The private planner runs
+`audience-intelligence/`. Keep its assets and licences together. The guest demo uses public festival information and sample prices. Public quotes open a draft for the visitor to review and send. The private planner runs
 on a separate host. Never copy its server, database or configuration here.
 The 360° preview and the industry and regional guides link to the hosted site.
 

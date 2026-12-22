@@ -58,13 +58,13 @@ em{color:var(--cyan);font-style:normal}
 .phone img{border-radius:13%/6.4%}
 .phone:before{content:"";position:absolute;width:30%;background:#000;border-radius:15px;height:4.1%;top:4.2%;left:35%}
 .tiles{margin-top:-43px;position:relative;display:grid;grid-template-columns:repeat(6,1fr);padding:32px 0 31px;background:white;border-radius:16px;box-shadow:0 12px 37px #00213c15,0 1px 4px #00213c0f}
-.tiles button{display:flex;align-items:center;flex-direction:column;padding:0 clamp(12px,1.35vw,23px);position:relative}
-.tiles button+button{border-left:1px solid var(--line)}
+.tiles a{display:flex;align-items:center;flex-direction:column;padding:0 clamp(12px,1.35vw,23px);position:relative}
+.tiles a+a{border-left:1px solid var(--line)}
 .tiles .icon{width:45px;height:45px;stroke-width:1.75;color:#008fc1;transition:transform .2s}
-.tiles button:hover .icon{transform:translateY(-4px)}
+.tiles a:hover .icon{transform:translateY(-4px)}
 .tiles b,h3{font:700 clamp(20px,1.75vw,27px)/1.1 Barlow,sans-serif;margin:15px 0 8px}
 .tiles span{font-size:clamp(15px,1.13vw,17px);color:var(--gray);line-height:1.5;max-width:13em}
-.tiles button:hover b{color:var(--teal)}
+.tiles a:hover b{color:var(--teal)}
 .explore{display:grid;grid-template-columns:40% 56%;gap:4%;align-items:center;padding:86px 0}
 .eyebrow{font-size:14px;color:#00799c;text-transform:uppercase;letter-spacing:.135em;gap:12px;margin-bottom:18px}
 .eyebrow:before{content:"";width:34px;height:3px;background:#00afda}
@@ -133,7 +133,7 @@ nav,.actions{gap:17px}
 .pitch .cta{padding:0 18px}
 .tour{font-size:14px;gap:6px}
 .tiles b{font-size:20px}
-.tiles button{padding:0 10px}
+.tiles a{padding:0 10px}
 .tabs svg{display:none}
 .split{grid-template-columns:46% 54%}
 .pitch p{max-width:95%}
@@ -146,7 +146,7 @@ nav{position:absolute;left:0;right:0;top:100%;background:var(--navy);display:non
 nav.open{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .hero:before{background-size:auto 170%;background-position:left 78%}
 .tiles{grid-template-columns:repeat(3,1fr);row-gap:32px;padding:26px 0}
-.tiles button:nth-child(4){border:0}
+.tiles a:nth-child(4){border:0}
 .tiles span{max-width:13em}
 .tiles b{font-size:23px;margin:10px 0 6px}
 .tiles .icon{width:37px;height:37px}
@@ -190,8 +190,8 @@ footer p{order:3;width:100%}
 .pitch .cta{padding:0 14px;font-size:14px}
 .tour{font-size:14px}
 .tiles{grid-template-columns:repeat(2,1fr);row-gap:24px}
-.tiles button:nth-child(odd){border:0}
-.tiles button:nth-child(4){border-left:1px solid var(--line)}
+.tiles a:nth-child(odd){border:0}
+.tiles a:nth-child(4){border-left:1px solid var(--line)}
 .tiles b{font-size:21px}
 .tiles span{max-width:15em;line-height:1.4}
 .explore{padding:48px 0}
@@ -220,3 +220,5 @@ dialog .eyebrow{font-size:12px}
 form .actions{gap:14px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.tiles a{text-align:center}.closing .cta{width:fit-content}.tiles{margin-bottom:clamp(42px,6vw,92px)}.nav a.cta:hover{color:var(--ink)}
