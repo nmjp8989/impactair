@@ -90,7 +90,7 @@ def planning(path):
         return '''<section class="ia-planning"><div><h2>Compare 102 festival opportunities</h2>
         <p>Historical attendance estimates across 46 Ontario communities add up to 14,260,629 visits, including repeat visits. We confirm each 2027 placement individually.</p>
         <a class="button" href="audience-intelligence/">Explore Audience Intelligence™</a>
-        <a class="ia-login" href="https://impactair-technology.hollowgoose1.chatgpt.site/audience?tab=overview">Open private planner</a></div></section>'''
+        <a class="ia-login" href="https://impactair-planner.naam-jap.workers.dev/audience?tab=overview">Open private planner</a></div></section>'''
     if path == 'research-insights.html':
         return '''<section class="ia-planning"><div><h2>Compare Ontario advertising markets</h2><p>Explore 46 communities by region. Use local census profiles to understand residents, then check festival attendance separately.</p><a class="button" href="https://impactair.hollowgoose1.chatgpt.site/research-insights#market-guides">Browse Ontario markets</a></div></section>'''
     if path == 'for-advertising-agencies.html':
