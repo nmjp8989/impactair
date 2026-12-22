@@ -51,12 +51,12 @@ def hero(sheet, title, intro, y=54, h=340, cls='', kicker='', actions=''):
     </section>'''
 
 
-def stats(cls='', festivals='50', festival_label='FESTIVALS', audience='7 MILLION', audience_label='PEOPLE'):
-    return f'''<section class="ref-stats {cls}" aria-label="2027 festival campaign">
+def stats(cls=''):
+    return f'''<section class="ref-stats {cls}" aria-label="Ontario festival network for 2027 planning">
       <div class="ref-stats-inner">
-        <div class="ref-stat ref-stat-festivals">{icon('calendar')}<div><strong>{festivals}</strong><span>{festival_label}</span></div></div>
-        <div class="ref-stat ref-stat-audience">{icon('users')}<div><strong>{audience}</strong><span>{audience_label}</span></div></div>
-        <div class="ref-stat ref-stat-season">{icon('calendar')}<div><span>JUNE – SEPTEMBER</span><strong>2027</strong></div></div>
+        <div class="ref-stat ref-stat-festivals">{icon('calendar')}<div><strong>102</strong><span>FESTIVALS</span></div></div>
+        <div class="ref-stat ref-stat-audience">{icon('pin')}<div><strong>46</strong><span>COMMUNITIES</span></div></div>
+        <div class="ref-stat ref-stat-season">{icon('users')}<div><span>EST. VISITS</span><strong>14.3M</strong></div></div>
       </div>
     </section>'''
 

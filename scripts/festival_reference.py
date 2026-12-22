@@ -33,7 +33,7 @@ WHY_FESTIVALS = f'''
     <div><h2>LARGE-FORMAT IMPACT</h2><strong>40 ft × 22 ft</strong><p>High-visibility inflatable billboards that command attention throughout the festival.</p></div>
     {campaign_image('why-music',591,336,'Music Festival billboard illuminated in magenta next to a concert stage.')}
   </section>
-  {stats('why-stats', festivals='50+', audience='7 MILLION+', audience_label='PROJECTED ATTENDEES')}
+  {stats('why-stats')}
   <section class="campaign-closing campaign-closing-light">{button('Request a Quote', 'request-a-quote.html?interest=festivals#quote')}</section>
 </div>
 '''

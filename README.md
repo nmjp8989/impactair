@@ -5,11 +5,11 @@ The updated layouts cover the homepage, campaign and festival pages, agencies, a
 contact, campaign quotes, careers, research and legal pages. The About and Festival
 Categories layouts and the gallery, rental, specifications and FAQ resources are also available.
 
-All 23 routes use one header and footer. The main menu includes Home, About, Solutions,
-Festivals, Gallery, Rentals, More and Request a Quote. The Festivals dropdown separates
-Why Festivals, 2027 Festival Opportunities, Festival Categories and Festivals & Events.
-Both existing Opportunities URLs still work. The footer links to Careers, Research &
-Insights, Press Release, FAQ, Privacy Policy and Terms of Use, with the supplied contact details.
+The shared navigation links to the public Audience Intelligence™ overview at
+`audience-intelligence/`. Keep its assets and licences together. The demo uses
+fictional records and prepares an email draft locally. The private planner runs
+on a separate host. Never copy its server, database or configuration here.
+The 360° preview and the industry and regional guides link to the hosted site.
 
 ## Build and publish
 

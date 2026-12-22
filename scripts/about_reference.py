@@ -82,16 +82,16 @@ ABOUT_REFERENCE = {
     </div>
   </section>
 
-  <section class="about-ref-stats" aria-label="Festival audience and season">
+  <section class="about-ref-stats" aria-label="Ontario festival network">
     <div class="about-ref-wrap">
       <div class="about-ref-stat about-ref-stat-festivals">
-        {icon('calendar-empty')}<div><strong>50</strong><span>FESTIVALS</span></div>
+        {icon('calendar-empty')}<div><strong>102</strong><span>FESTIVALS</span></div>
       </div>
       <div class="about-ref-stat about-ref-stat-audience">
-        {icon('users')}<div><strong>7 MILLION</strong><span>PEOPLE</span></div>
+        {icon('users')}<div><strong>46</strong><span>COMMUNITIES</span></div>
       </div>
       <div class="about-ref-stat about-ref-stat-season">
-        {icon('calendar')}<div><span>JUNE – SEPTEMBER</span><strong>2027</strong></div>
+        {icon('calendar')}<div><span>EST. VISITS</span><strong>14.3M</strong></div>
       </div>
     </div>
   </section>

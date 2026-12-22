@@ -12,7 +12,7 @@ SERVICES = [
 BODY = f'''
 <div class="reference-page campaign-agency">
   {campaign_hero('agency-hero',527,476,'A blue and pink illuminated inflatable billboard at a Toronto night festival.', 'ADVERTISING<br>AGENCIES &amp;<br><em>MEDIA BUYERS</em>', 'Your large-format out-of-home partner for high-impact festival and event campaigns.', cls='campaign-agency-hero', crowd=('agency-crowd',1024,160))}
-  {stats('campaign-agency-stats', festival_label='TARGET<br>FESTIVALS', audience='7 MILLION+', audience_label='PROJECTED<br>ATTENDEES')}
+  {stats('campaign-agency-stats')}
   <section class="campaign-split campaign-wrap campaign-agency-services">
     <div><h2>ONE MEDIA<br>PARTNER.<br>MULTIPLE<br><em>FESTIVALS.</em></h2><p>We work with media agencies and brand teams to plan, execute and measure high-visibility festival campaigns across Ontario.</p></div>
     <div class="campaign-rows">

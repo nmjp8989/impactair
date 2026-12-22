@@ -3,12 +3,12 @@ from design_common import icon, campaign_image, campaign_hero, stats, button, st
 
 
 HOME_BODY = '<div class="reference-page home-reference">' + campaign_hero(
-    'home-hero', 626, 350, 'People walking toward a WestJet inflatable billboard at Toronto Ribfest.',
+    'home-hero', 626, 350, 'People walking toward a WestJet inflatable billboard at an outdoor festival.',
     'MASSIVE<br>BRAND<br><em>EXPOSURE.</em>',
-    'Large-format inflatable billboards that put your brand in front of millions at Ontario’s biggest festivals and events.',
+    'Advertise at Ontario festivals and live events with inflatable billboards up to 40 feet wide.',
     cls='home-ref-hero', kicker='TURN LIVE EVENTS INTO',
     actions=button('Request a Quote','contact.html#quote')+button('Explore Solutions','#solutions',True),
-) + stats('home-ref-stats', festival_label='TARGET<br>FESTIVALS', audience='7 MILLION+', audience_label='PROJECTED ATTENDEES') + '''<section class="home-ref-features ref-wrap" aria-label="Why ImpactAir">''' + ''.join(
+) + stats('home-ref-stats') + '''<section class="home-ref-features ref-wrap" aria-label="Why ImpactAir">''' + ''.join(
     f'<article>{icon(i)}<div><h2>{h}</h2><p>{p}</p></div></article>' for i,h,p in [
       ('eye','High Visibility','Giant, attention-grabbing presence.'),
       ('users','Large Audiences','Reach more people at bigger events.'),
@@ -16,9 +16,9 @@ HOME_BODY = '<div class="reference-page home-reference">' + campaign_hero(
       ('layers','Custom Branding','Bold, fully branded designs that get noticed.'),
     ]) + '''</section>
   <section class="home-ref-position"><div class="home-ref-position-inner">
-    <div class="home-ref-position-copy"><h2>Advertising That<br>Stands Above<br>the Crowd.</h2><strong>One of the largest forms<br>of on-site festival advertising.</strong><p>Our supersized inflatable billboards, available in formats up to 40 feet wide, deliver a commanding brand presence in high-traffic festival environments.</p></div>''' + campaign_image('home-toronto',613,259,'A Toronto Events inflatable billboard above a festival crowd beside the Toronto skyline','home-ref-position-photo') + '''
-  </div></section>
-  <section class="home-ref-solutions" id="solutions"><div class="ref-wrap"><h2>Solutions for Every Event</h2><div class="home-ref-solutions-grid">''' + ''.join(
+    <div class="home-ref-position-copy"><h2>Advertising That<br>Stands Above<br>the Crowd.</h2><strong>Two billboard sizes for<br>indoor and outdoor events.</strong><p>Choose a 20 × 20 ft or 40 × 22 ft display. We check sightlines, access and organizer approval before confirming your placement.</p></div>''' + campaign_image('home-toronto',613,259,'A Toronto Events inflatable billboard above a festival crowd beside the Toronto skyline','home-ref-position-photo') + '''
+  <a class="ia-preview" href="https://impactair.hollowgoose1.chatgpt.site/?preview=billboard">360° preview</a></div></section>
+  <section class="home-ref-solutions" id="solutions"><div class="ref-wrap"><h2>Advertising for Every Event</h2><div class="home-ref-solutions-grid">''' + ''.join(
       f'<a class="home-ref-solution" href="{url}">{campaign_image(asset,w,160,alt)}<span>{title}{icon("arrow-right")}</span></a>'
       for asset,w,title,url,alt in [
         ('home-festival',319,'Festivals &amp; Concerts','why-festivals.html','An illuminated Music Festival billboard next to a concert stage'),

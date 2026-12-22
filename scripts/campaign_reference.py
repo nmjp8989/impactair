@@ -138,7 +138,7 @@ RESEARCH_BODY = (
       <div><h2 class="support-slash">KEY BENEFITS<br>FOR YOUR BRAND</h2>{feature_rows(RESEARCH_BENEFITS, badges=True)}</div>
       {campaign_image('research-billboard',582,442,'A navy inflatable billboard above a Toronto festival crowd.')}
     </section>
-    {stats('research-stats', audience_label='PROJECTED ATTENDEES')}
+    {stats('research-stats')}
     <section class="campaign-closing campaign-closing-light">{button('Request a Media Proposal', 'request-a-quote.html?interest=media-proposal#quote')}</section>'''
 )
 
@@ -146,7 +146,7 @@ PRESS_BODY = (
     _plain_banner('PRESS <em>RELEASE</em>', 'ImpactAir campaign news and media enquiries.')
     + f'''<article class="campaign-wrap campaign-press">
       <h2>2027 Festival Advertising Opportunities</h2>
-      <p>ImpactAir’s 2027 festival campaign is planned for June through September, with 50 target festivals in Ontario. Large-format inflatable billboards give advertisers a high-visibility presence at outdoor festivals and live events.</p>
+      <p>For the June through September 2027 campaign, advertisers can compare 102 festivals across 46 Ontario communities. Each placement requires confirmation. Large-format inflatable billboards give advertisers a high-visibility presence at outdoor festivals and live events.</p>
       <p>ImpactAir works with advertisers and media agencies on event selection, custom branding, delivery, setup and removal.</p>
       {button('Explore 2027 Festival Opportunities', 'festivals.html')}
       <h2>Media Enquiries</h2>

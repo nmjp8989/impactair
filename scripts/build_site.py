@@ -44,8 +44,8 @@ def navlink(path, label, current):
 
 
 def header(current):
-    festivals = [('why-festivals.html','Why Festivals?'), ('festivals.html','2027 Festival Opportunities'), ('festival-categories.html','Festival Categories')]
-    artwork = [('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications')]
+    festivals = [('festival-categories.html','Festival Categories'), ('why-festivals.html','Why Festivals?')]
+    resources = [('research-insights.html','Research &amp; Insights'), ('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications'), ('about.html','About ImpactAir'), ('contact.html','Contact Us')]
     if current == '2027-festival-opportunities.html':
         current = 'festivals.html'
     def dropdown(label, items):
@@ -57,12 +57,10 @@ def header(current):
   <nav class="site-nav" id="site-nav" aria-label="Main navigation">
     {navlink('index.html','Home',current)}
     {navlink('benefits.html','Benefits',current)}
-    {navlink('about.html','About',current)}
     {dropdown('Festivals',festivals)}
+    {navlink('audience-intelligence/','Audience Intelligence™',current)}
     {navlink('for-advertising-agencies.html','For Agencies',current)}
-    {navlink('research-insights.html','Research &amp; Insights',current)}
-    {dropdown('Artwork',artwork)}
-    {navlink('contact.html','Contact Us',current)}
+    {dropdown('Resources',resources)}
     <a class="button nav-quote" href="{QUOTE_ROUTE}">Request a Quote</a>
   </nav>
   <a class="button header-quote" href="{QUOTE_ROUTE}">Request a Quote {icon('arrow-right')}</a>
@@ -70,16 +68,34 @@ def header(current):
 
 
 def footer(current):
-    links = [('careers.html','Careers'), ('research-insights.html','Research &amp; Insights'),
-             ('press-release.html','Press Release'), ('faq.html','FAQ'), ('privacy-policy.html','Privacy Policy'), ('terms-of-use.html','Terms of Use')]
-    return f'''<footer class="site-footer reference-footer">
-  <div class="reference-footer-inner">{brand()}<nav class="reference-footer-nav" aria-label="Footer navigation">{''.join(navlink(*x,current) for x in links)}</nav></div>
-  <address class="reference-footer-contact">
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=4+Robert+Speck+Parkway,+Mississauga,+ON+L4Z+1S1">{campaign_icon('pin')}<span>4 Robert Speck Parkway, 15th Floor, Unit 3<br>Mississauga, ON L4Z 1S1</span></a>
-    <a href="tel:+14165765167">{campaign_icon('phone')}416-576-5167</a>
-    <a href="mailto:info@impactair.ca">{campaign_icon('mail')}info@impactair.ca</a>
-  </address>
+    groups = {
+        'ImpactAir': [('about.html','About'), ('contact.html','Contact Us'), ('careers.html','Careers'), ('press-release.html','Press Release')],
+        'Resources': [('research-insights.html','Research &amp; Insights'), ('advertising-guidelines.html','Advertising Guidelines'), ('artwork-specifications.html','Artwork Specifications'), ('faq.html','FAQ')],
+        'Campaigns': [('https://impactair.hollowgoose1.chatgpt.site/research-insights#market-guides','Ontario markets'), ('https://impactair.hollowgoose1.chatgpt.site/for-advertising-agencies#industry-guides','Industry guides'), ('festivals.html','2027 Festival Opportunities'), ('audience-intelligence/','Audience Intelligence™'), (QUOTE_ROUTE,'Request a Quote')]
+    }
+    columns = ''.join(f'<nav aria-label="Footer {name}"><strong>{name}</strong>' + ''.join(navlink(*item,current) for item in items) + '</nav>' for name,items in groups.items())
+    return f'''<footer class="site-footer ia-footer">
+  <div class="ia-links"><div>{brand()}
+  <address>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=4+Robert+Speck+Parkway,+Mississauga,+ON+L4Z+1S1">4 Robert Speck Parkway, 15th Floor, Unit 3<br>Mississauga, ON L4Z 1S1</a>
+    <a href="mailto:info@impactair.ca">info@impactair.ca</a>
+    <a href="tel:+14165765167">416-576-5167</a>
+  </address></div>{columns}</div>
+  <div class="ia-legal">© ImpactAir {navlink('privacy-policy.html','Privacy Policy',current)} {navlink('terms-of-use.html','Terms of Use',current)}</div>
 </footer>'''
+
+
+def planning(path):
+    if path == 'index.html':
+        return '''<section class="ia-planning"><div><h2>Compare 102 festival opportunities</h2>
+        <p>Historical attendance estimates across 46 Ontario communities add up to 14,260,629 visits, including repeat visits. We confirm each 2027 placement individually.</p>
+        <a class="button" href="audience-intelligence/">Explore Audience Intelligence™</a>
+        <a class="ia-login" href="https://impactair-technology.hollowgoose1.chatgpt.site/audience?tab=overview">Open private planner</a></div></section>'''
+    if path == 'research-insights.html':
+        return '''<section class="ia-planning"><div><h2>Compare Ontario advertising markets</h2><p>Explore 46 communities by region. Use local census profiles to understand residents, then check festival attendance separately.</p><a class="button" href="https://impactair.hollowgoose1.chatgpt.site/research-insights#market-guides">Browse Ontario markets</a></div></section>'''
+    if path == 'for-advertising-agencies.html':
+        return '''<section class="ia-planning"><div><h2>From brief to proposal</h2><p>Choose a client industry, compare festival dates and build a sample media plan.</p><a class="button" href="audience-intelligence/#explore">Try the planner demo</a><a class="ia-login" href="https://impactair.hollowgoose1.chatgpt.site/for-advertising-agencies#industry-guides">Browse industry guides</a></div></section>'''
+    return ''
 
 
 def hero(data):
@@ -112,7 +128,7 @@ def document(path, data):
   <link rel="stylesheet" href="{asset_url('assets/campaign-reference.css')}">
 </head><body class="modern-site page-{path.removesuffix('.html')}">
 {header(path)}
-<main id="main">{'' if data.get('custom_layout') else hero(data)}{data['body']}</main>
+<main id="main">{'' if data.get('custom_layout') else hero(data)}{data['body']}{planning(path)}</main>
 {footer(path)}
 </body></html>
 '''
@@ -156,8 +172,9 @@ def main():
     for path in ROOT.glob('*.html'):
         shutil.copy2(path,dist/path.name)
     shutil.copytree(ROOT/'assets',dist/'assets',dirs_exist_ok=True,ignore=shutil.ignore_patterns('source'))
+    shutil.copytree(ROOT/'audience-intelligence',dist/'audience-intelligence',dirs_exist_ok=True)
     shutil.copy2(ROOT/'.nojekyll',dist/'.nojekyll')
-    print(f'Built {len(list(dist.glob("*.html")))} routes. Preview output: {dist}')
+    print(f'Built {len(list(dist.rglob("*.html")))} routes. Preview output: {dist}')
 
 
 if __name__=='__main__':
