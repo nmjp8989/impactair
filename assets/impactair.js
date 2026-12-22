@@ -85,10 +85,36 @@ if (quoteForm) {
     interestField.value = interest;
   }
 
-  quoteForm.addEventListener('submit', (event) => {
+  let previous, key, sending=false;
+  quoteForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!quoteForm.reportValidity()) return;
     const values = new FormData(quoteForm);
+    if (quoteForm.elements.consent) {
+      if(sending)return;
+      const data=Object.fromEntries(values);
+      data.source='Website';
+      if(interestField)data.interest=interestField.selectedOptions[0]?.textContent||'';
+      const body=JSON.stringify(data);
+      if(previous!==body){key=crypto.randomUUID();previous=body}
+      const status=document.querySelector('#quote-status');
+      const button=quoteForm.querySelector('[type=submit]');
+      sending=button.disabled=true;
+      status.textContent='Saving your enquiry…';
+      try{
+        const res=await fetch('https://impactair-planner.naam-jap.workers.dev/api/quotes',{
+          method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','Idempotency-Key':key},
+          body,signal:AbortSignal.timeout(20000)
+        });
+        const result=await res.json();
+        if(!res.ok||!result.id)throw Error(result.error||'Reference unavailable.');
+        status.textContent='Your enquiry was received. Keep reference '+result.id+'.';
+        quoteForm.reset();
+      }catch(err){
+        status.textContent='Could not confirm receipt. '+err.message+' Please retry or contact info@impactair.ca.';
+      }finally{sending=button.disabled=false;status.scrollIntoView({block:'nearest'})}
+      return;
+    }
     const labels = {name:'Full name',company:'Company / organization',email:'Email',phone:'Phone',interest:'Campaign type','event-name':'Event / festival','city':'Event location','event-date':'Event dates / campaign period',message:'Message',dates:'Preferred dates',project:'Event / campaign details'};
     const lines = Object.entries(labels).flatMap(([key,label]) => {
       let value = String(values.get(key) || '').trim();
@@ -109,3 +135,4 @@ if (quoteForm) {
     window.open(draft, '_blank', 'noopener,noreferrer');
   });
 }
+
