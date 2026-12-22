@@ -76,7 +76,7 @@ def field(name, label, *, type_='text', autocomplete='', required=True, wide=Fal
             f'{f" autocomplete={autocomplete}" if autocomplete else ""}{" required" if required else ""}></label>')
 
 
-QUOTE_FORM = f'''<form class="quote-form campaign-quote-form" id="quote" action="mailto:info@impactair.ca" method="post" enctype="text/plain" data-email="info@impactair.ca" data-subject="IMPACTAIR campaign quote request">
+QUOTE_FORM = f'''<form class="quote-form campaign-quote-form" id="quote" action="#quote" method="post" data-email="info@impactair.ca" data-subject="IMPACTAIR campaign quote request">
   <h2>Get a Quote</h2>
   <div class="campaign-quote-fields">
     {field('name', 'Full Name', autocomplete='name')}
@@ -93,8 +93,10 @@ QUOTE_FORM = f'''<form class="quote-form campaign-quote-form" id="quote" action=
       <textarea name="project" rows="4" maxlength="4000" placeholder="e.g. goals, target audience, timeline, branding, etc." required></textarea>
     </label>
   </div>
-  <button class="ref-button campaign-quote-submit" type="submit">Prepare Email {icon("arrow-right")}</button>
-  <p class="campaign-quote-note">{icon("lock")}<span>Review and send your request in your email app. IMPACTAIR receives it only after you send it. <a href="privacy-policy.html">Privacy Policy</a></span></p>
+  <button class="ref-button campaign-quote-submit" type="submit">Send Request {icon("arrow-right")}</button>
+  <p class="campaign-quote-note">{icon("lock")}<span>Your enquiry goes to IMPACTAIR administrators. We will email you a confirmation. <a href="privacy-policy.html">Privacy Policy</a></span></p>
+  <label><input type="checkbox" style="width:auto" name="consent" value="yes" required> I agree to be contacted about my enquiry.</label>
+  <input type="hidden" name="website2">
   <p class="form-status" id="quote-status" role="status"></p>
 </form>'''
 
@@ -160,3 +162,4 @@ CAMPAIGN_REFERENCE = {
     'research-insights.html': _page('Research & Insights', 'Explore research on brand awareness, engagement and purchase decisions at live events.', RESEARCH_BODY, 'campaign-research'),
     'press-release.html': _page('Press Release', 'ImpactAir 2027 festival advertising and media contact information.', PRESS_BODY, 'campaign-media'),
 }
+

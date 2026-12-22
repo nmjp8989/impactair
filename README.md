@@ -6,7 +6,7 @@ contact, campaign quotes, careers, research and legal pages. The About and Festi
 Categories layouts and the gallery, rental, specifications and FAQ resources are also available.
 
 The shared navigation links to the public Audience Intelligence™ overview at
-`audience-intelligence/`. Keep its assets and licences together. The guest demo uses public festival information and sample prices. Public quotes open a draft for the visitor to review and send. The private planner runs
+`audience-intelligence/`. Keep its assets and licences together. The guest demo uses public festival information and sample prices. The quote page submits to the planner API after consent. The GitHub Pages copy directs visitors to the Cloudflare quote page. The private planner runs
 on a separate host. Never copy its server, database or configuration here.
 The 360° preview and the industry and regional guides link to the hosted site.
 
@@ -60,3 +60,4 @@ links. Request Full Festival List prepares an enquiry for the full schedule.
 The **50 Festivals**, **7 Million People** and **June–September 2027** campaign figures, featured event names and policy copy come from the supplied designs. They were not independently verified as part of implementation. No analytics, advertising cookies or external font service are included.
 
 The large billboard is consistently described as **40 ft × 22 ft**, following the Artwork Specifications reference and resolving the Benefits mockup's conflicting 40 ft × 20 ft label. The second format is **20 ft × 20 ft**. Their respective safe areas are **35.43 ft × 15.74 ft** and **17.72 ft × 14.31 ft**; the page presents these dimensions as native text and SVG.
+

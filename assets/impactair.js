@@ -48,7 +48,9 @@ document.addEventListener('keydown', (event) => {
 
 // Preparing an email is deliberately explicit: this static site has no form backend.
 const quoteForm = document.querySelector('form#quote');
-if (quoteForm) {
+if (quoteForm && quoteForm.elements.consent && location.hostname==='nmjp8989.github.io') {
+  location.replace('https://impactair.naam-jap.workers.dev/request-a-quote'+location.search+'#quote');
+} else if (quoteForm) {
   const interest = new URLSearchParams(location.search).get('interest');
   const topics = {
     agency: 'An advertising agency client campaign',
