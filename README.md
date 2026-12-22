@@ -52,9 +52,9 @@ The approved About body is preserved, including its full-width hero and closing 
 
 ## Enquiries and supplied content
 
-Contact Us and Request a Campaign Quote each validate and prepare an email draft to
+Contact Us prepares an email draft to
 `info@impactair.ca`. The visitor reviews and sends the draft in their email app.
-Campaign links preselect the relevant topic. Careers and artwork submission use email
+Quote requests are saved with a reference and queued for admin and customer notification. Campaign links preselect the relevant topic. Careers and artwork submission use email
 links. Request Full Festival List prepares an enquiry for the full schedule.
 
 The **50 Festivals**, **7 Million People** and **June–September 2027** campaign figures, featured event names and policy copy come from the supplied designs. They were not independently verified as part of implementation. No analytics, advertising cookies or external font service are included.

@@ -93,10 +93,10 @@ QUOTE_FORM = f'''<form class="quote-form campaign-quote-form" id="quote" action=
       <textarea name="project" rows="4" maxlength="4000" placeholder="e.g. goals, target audience, timeline, branding, etc." required></textarea>
     </label>
   </div>
-  <button class="ref-button campaign-quote-submit" type="submit">Send Request {icon("arrow-right")}</button>
-  <p class="campaign-quote-note">{icon("lock")}<span>Your enquiry goes to IMPACTAIR administrators. We will email you a confirmation. <a href="privacy-policy.html">Privacy Policy</a></span></p>
   <label><input type="checkbox" style="width:auto" name="consent" value="yes" required> I agree to be contacted about my enquiry.</label>
   <input type="hidden" name="website2">
+  <button class="ref-button campaign-quote-submit" type="submit">Send Request {icon("arrow-right")}</button>
+  <p class="campaign-quote-note">{icon("lock")}<span>Your enquiry goes to IMPACTAIR administrators. We will email you a confirmation. <a href="privacy-policy.html">Privacy Policy</a></span></p>
   <p class="form-status" id="quote-status" role="status"></p>
 </form>'''
 
